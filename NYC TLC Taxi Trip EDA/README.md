@@ -54,7 +54,7 @@ Starting from **22,836,530 raw records** across 15 pruned columns, the pipeline 
 ### 1. Univariate Trip Distributions & Passenger Counts
 
 <p align="center">
-  <img src="Images/1.png" alt="NYC Yellow Taxi Trip Distributions Overview" width="750">
+  <img src="images/1.png" alt="NYC Yellow Taxi Trip Distributions Overview" width="750">
   <br>
   <em>NYC Yellow Taxi Trip Distributions Overview (Distance, Duration, Base Fare, and Passenger Count)</em>
 </p>
@@ -68,7 +68,7 @@ Starting from **22,836,530 raw records** across 15 pruned columns, the pipeline 
 ### 2. Payment Method Breakdown
 
 <p align="center">
-  <img src="Images/2.png" alt="NYC Yellow Taxi Trips by Payment Type" width="750">
+  <img src="images/2.png" alt="NYC Yellow Taxi Trips by Payment Type" width="750">
   <br>
   <em>NYC Yellow Taxi Trips by Payment Type</em>
 </p>
