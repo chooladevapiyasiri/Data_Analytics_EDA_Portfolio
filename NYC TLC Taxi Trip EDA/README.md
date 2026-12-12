@@ -49,59 +49,136 @@ Starting from **22,836,530 raw records** across 15 pruned columns, the pipeline 
 
 ---
 
-## Key Exploratory Data Analysis & Visualizations
+## 📊 Key Exploratory Data Analysis & Visualizations
 
-> **Note on Images:** Export the plots generated in **Section 6 (Exploratory Data Analysis)** of `nyc_taxi_data_cleaning_eda.ipynb` into an `images/` folder in your repository so they render automatically below.
+### 1. Univariate Trip Distributions & Passenger Counts
 
-### 1. Univariate Distributions (Trip Distance, Duration, Fare & Speed)
-* **Source in Notebook:** `Section 6.1 — Univariate Distributions` (Cell 23)
-* **Visuals:** 4-panel distribution grid covering Trip Distance (miles), Trip Duration (minutes), Fare Amount ($), and Average Trip Speed (mph).
+<p align="center">
+  <img src="Images/1.png" alt="NYC Yellow Taxi Trip Distributions Overview" width="750">
+  <br>
+  <em>NYC Yellow Taxi Trip Distributions Overview (Distance, Duration, Base Fare, and Passenger Count)</em>
+</p>
 
-![Univariate Distributions](Images/1.png)
-
-* **Key Observations:**
-  * **Short-Haul Dominance:** Trip distance is heavily right-skewed with a median of **1.90 miles** (IQR: `1.01 – 3.72 mi`), while median trip duration is **14.07 minutes** (mean: `17.80 min`).
-  * **Fare Structure:** Base fares cluster around a median of **$15.60** (mean: `$21.31`), with secondary peaks corresponding to flat-rate airport trips (such as JFK).
-  * **Urban Congestion:** Average trip speed centers at a median of **9.16 mph** (mean: `10.69 mph`), reflecting dense Manhattan traffic conditions.
-
----
-
-### 2. Temporal Demand Patterns (Hourly, Day-of-Week & Seasonality)
-* **Source in Notebook:** `Section 6.2 — Temporal & Seasonality Analysis` (following Section 6.1)
-* **Visuals:** Hourly trip volume curves (Weekday vs. Weekend), Day-of-Week demand bar charts, and Monthly volume trends (Jan–Jun 2026).
-
-![Hourly Trip Volume Curve](Images/2.png)
-![Day of Week & Hour Demand](Images/3.png)
-![Monthly Volume Trends (Jan–Jun 2026)](Images/4.png)
-
-* **Key Observations:**
-  * **Commuter & Evening Peaks:** Weekday demand ramps up sharply during the morning commute (`7:00–9:00 AM`) and peaks during evening rush and nightlife hours (`5:00–9:00 PM`).
-  * **Weekend Shift:** Weekend trip volume shifts toward late-night/early-morning hours (`11:00 PM – 3:00 AM`) with a flatter midday curve.
+* **Short-Haul Dominance:** Trip distance is heavily right-skewed with the vast majority of rides clustered under 3 miles, while trip duration concentrates around 10–15 minutes.
+* **Fare Structure & Airport Spike:** Base fare amounts peak between $10 and $15, accompanied by a distinct secondary spike at **$70** corresponding to the flat-rate JFK Airport fare.
+* **Solo Riders:** Single-passenger trips dominate demand at **13,456,180 trips (62.4%)**, followed by 2-passenger rides at **1,999,337 (9.3%)**[cite: 5].
 
 ---
 
-### 3. Tipping Behavior & Payment Method Analysis
-* **Source in Notebook:** `Section 6.3 — Bivariate Analysis: Payment Type & Tipping Behavior`
-* **Visuals:** Tip percentage (`tip_pct`) distribution by `payment_type` and pickup hour.
+### 2. Payment Method Breakdown
 
-![Tip Percentage Distribution by Fare Rate Code](Images/5.png)
-![Trips by Payment Type](Images/6.png)
+<p align="center">
+  <img src="Images/2.png" alt="NYC Yellow Taxi Trips by Payment Type" width="750">
+  <br>
+  <em>NYC Yellow Taxi Trips by Payment Type</em>
+</p>
 
-
-* **Key Observations:**
-  * **Electronic vs. Cash Recording:** Credit card transactions account for the vast majority of recorded tips (median overall `tip_pct` is **19.63%**), whereas cash tips are recorded **8.7%**.
+* **Digital Payment Dominance:** Credit card transactions account for **14,221,216 trips (66.0%)** of all validated rides, whereas Cash represents **1,882,703 trips (8.7%)**.
+* **Unmapped Vendor Codes:** **5,311,610 trips (24.7%)** carry an `Unknown` payment code (`0`), reflecting TPEP vendor feeds that omit payment type metadata alongside passenger counts, while `Dispute` (**0.4%**) and `No charge` (**0.2%**) are negligible[cite: 6].
 
 ---
 
-### 4. Spatial Demand & Top Pickup/Dropoff Zones
-* **Source in Notebook:** `Section 6.4 — Geospatial Zone Analysis (Joined with taxi_zone_lookup.csv)`
-* **Visuals:** Top 10 Pickup & Dropoff Locations and Borough-level trip flow heatmap.
+### 3. Correlation Matrix of Core Trip Metrics
 
-![Top NYC Taxi Zones](Images/top_taxi_zones.png)
+<p align="center">
+  <img src="Images/3.png" alt="Correlation Matrix of NYC Yellow Taxi Trip Metrics" width="750">
+  <br>
+  <em>Pearson Correlation Matrix of NYC Yellow Taxi Trip Metrics</em>
+</p>
 
-* **Key Observations:**
-  * **Core Demand Hubs:** Midtown Manhattan, Upper East Side, and major transit hubs (Penn Station, Grand Central, JFK, and LaGuardia Airports) dominate total pickup and dropoff volume.
+* **Strongest Cost Drivers:** Base Fare correlates strongly with **Trip Distance ($r = 0.88$)** and **Trip Duration ($r = 0.78$)**, while Total Amount is almost linearly governed by Base Fare ($r = 0.96$).
+* **Speed & Distance Relationship:** Average speed shows a positive correlation with Trip Distance ($r = 0.68$) but a weak relationship with Duration ($r = 0.18$), confirming that longer trips typically utilize faster highway or airport corridors rather than congested local streets[cite: 7].
 
+---
+
+### 4. Base Fare vs. Trip Distance by Rate Type
+
+<p align="center">
+  <img src="Images/4.png" alt="NYC Yellow Taxi Base Fare vs. Trip Distance (n = 20,000 Sample)" width="750">
+  <br>
+  <em>NYC Yellow Taxi Base Fare vs. Trip Distance across Rate Codes (n = 20,000 Sample)</em>
+</p>
+
+* **Metered vs. Flat-Rate Pricing:** Standard metered trips follow a clear linear distance-fare slope, whereas **JFK Airport** trips form a distinct horizontal band at the **$70.00** flat rate across distances ranging from ~15 to 23 miles.
+* **Suburban & Negotiated Fares:** **Newark** and **Nassau/Westchester** trips sit above the standard trendline due to out-of-city surcharges and negotiated rates[cite: 8].
+
+---
+
+### 5. Tip Percentage Distribution by Fare Rate Code
+
+<p align="center">
+  <img src="Images/5.png" alt="Tip Percentage Distribution by Fare Rate Code" width="750">
+  <br>
+  <em>Tip Percentage Distribution by Fare Rate Category (Overall Median: 19.6%)</em>
+</p>
+
+* **Consistent Tipping Across Rate Codes:** Across all 21.55 million trips, the overall median tip is **19.6%** of the base fare.
+* **Standard vs. Airport Tipping:** **Standard** rate trips exhibit the highest median tip percentage (~25.8% among tipped/recorded rides), followed by **JFK** (~22.5%) and **Newark** (~20.4%), while **Nassau/Westchester** sits lower (~15.3%)[cite: 9].
+
+---
+
+### 6. Hourly Trip Demand Curve
+
+<p align="center">
+  <img src="Images/6.png" alt="NYC Yellow Taxi Trip Volume by Hour of Day" width="750">
+  <br>
+  <em>NYC Yellow Taxi Trip Volume by Hour of Day (24-Hour Clock)</em>
+</p>
+
+* **Overnight Trough & Morning Ramp:** Demand hits its lowest point at **04:00 (~175k trips)** before climbing sharply between **06:00 and 08:00** as morning commuters enter the city.
+* **Evening Rush Peak:** Trip volume builds steadily through the afternoon and peaks at **18:00 (~1.41 million trips)**, with a secondary evening surge around **21:00 (~1.32 million trips)**[cite: 10].
+
+---
+
+### 7. Day-of-Week & Hourly Demand Heatmap
+
+<p align="center">
+  <img src="Images/7.png" alt="NYC Yellow Taxi Trip Demand by Day of Week & Hour" width="750">
+  <br>
+  <em>NYC Yellow Taxi Trip Demand Heatmap by Day of Week & Pickup Hour</em>
+</p>
+
+* **Midweek Evening Peaks:** Tuesday through Thursday experience heavy late-afternoon and evening demand, peaking on **Thursday at 21:00 (232k trips)** and **18:00 (225k trips)**.
+* **Weekend Nightlife Shift:** Saturday evenings peak between **18:00 and 23:00 (214k–231k trips/hr)**, spilling directly into high late-night demand on **Saturday (00:00–01:00: 177k & 138k)** and **Sunday (00:00–01:00: 190k & 148k)**, followed by quiet weekend mornings[cite: 11].
+
+---
+
+### 8. Monthly Trip Volume Trends (Jan – Jun 2026)
+
+<p align="center">
+  <img src="Images/8.png" alt="NYC Yellow Taxi Monthly Trip Volume (Jan – Jun 2026)" width="750">
+  <br>
+  <em>NYC Yellow Taxi Monthly Trip Volume (Jan – Jun 2026)</em>
+</p>
+
+* **Steady Spring Demand:** Monthly ridership averages **3,591,212 trips/month** across H1 2026.
+* **Seasonal Low & Peak:** **February 2026** records the lowest volume at **3,183,768 trips (14.8%)** due to fewer calendar days and winter weather, whereas **May 2026** reaches the 6-month high of **3,881,531 trips (18.0%)**[cite: 2].
+
+---
+
+### 9. Top 15 NYC Pickup Zones
+
+<p align="center">
+  <img src="Images/9.png" alt="Top 15 NYC Yellow Taxi Pickup Zones (Jan – Jun 2026)" width="750">
+  <br>
+  <em>Top 15 NYC Yellow Taxi Pickup Zones (Jan – Jun 2026)</em>
+</p>
+
+* **Upper East Side & Midtown Dominance:** **Upper East Side South** leads all zones with **989,748 pickups (4.6%)**, followed closely by **Upper East Side North (894,592; 4.2%)** and **Midtown Center (889,140; 4.1%)**.
+* **Major Transit & Airport Hubs:** **JFK Airport** ranks 4th overall (**808,060 pickups; 3.8%**), alongside **Penn Station/Madison Sq West (639,242; 3.0%)** and **LaGuardia Airport (538,046; 2.5%)**[cite: 3].
+
+---
+
+### 10. Trip Share by Pickup Borough
+
+<p align="center">
+  <img src="Images/10.png" alt="NYC Yellow Taxi Trip Share by Pickup Borough (Jan – Jun 2026)" width="750">
+  <br>
+  <em>NYC Yellow Taxi Trip Share by Pickup Borough (Total: 21,547,276 Trips)</em>
+</p>
+
+* **Manhattan Concentration:** Out of **21,547,276 total trips**, **Manhattan** accounts for **18,658,976 pickups (86.6%)**.
+* **Outer Borough & Airport Share:** **Queens** generates **1,850,974 trips (8.6%)**—driven primarily by JFK and LaGuardia airports—followed by **Brooklyn** with **820,962 trips (3.8%)** and **Other** zones at **216,364 trips (1.0%)**[cite: 4].
 ---
 
 ## Strategic Recommendations
