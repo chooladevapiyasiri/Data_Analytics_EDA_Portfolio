@@ -54,7 +54,7 @@ Starting from **22,836,530 raw records** across 15 pruned columns, the pipeline 
 ### 1. Univariate Trip Distributions & Passenger Counts
 
 <p align="center">
-  <img src="images/1.png" alt="NYC Yellow Taxi Trip Distributions Overview" width="750">
+  <img src="figures/NYC Yellow Taxi Trip Distributions Overview.png" alt="NYC Yellow Taxi Trip Distributions Overview" width="750">
   <br>
   <em>NYC Yellow Taxi Trip Distributions Overview (Distance, Duration, Base Fare, and Passenger Count)</em>
 </p>
@@ -68,7 +68,7 @@ Starting from **22,836,530 raw records** across 15 pruned columns, the pipeline 
 ### 2. Payment Method Breakdown
 
 <p align="center">
-  <img src="images/2.png" alt="NYC Yellow Taxi Trips by Payment Type" width="750">
+  <img src="figures/NYC Yellow Taxi Trips by Payment Type.png" alt="NYC Yellow Taxi Trips by Payment Type" width="750">
   <br>
   <em>NYC Yellow Taxi Trips by Payment Type</em>
 </p>
@@ -81,7 +81,7 @@ Starting from **22,836,530 raw records** across 15 pruned columns, the pipeline 
 ### 3. Correlation Matrix of Core Trip Metrics
 
 <p align="center">
-  <img src="images/3.png" alt="Correlation Matrix of NYC Yellow Taxi Trip Metrics" width="750">
+  <img src="figures/Correlation Matrix of NYC Yellow Taxi Trip Metrics.png" alt="Correlation Matrix of NYC Yellow Taxi Trip Metrics" width="750">
   <br>
   <em>Pearson Correlation Matrix of NYC Yellow Taxi Trip Metrics</em>
 </p>
@@ -94,7 +94,7 @@ Starting from **22,836,530 raw records** across 15 pruned columns, the pipeline 
 ### 4. Base Fare vs. Trip Distance by Rate Type
 
 <p align="center">
-  <img src="images/4.png" alt="NYC Yellow Taxi Base Fare vs. Trip Distance (n = 20,000 Sample)" width="750">
+  <img src="figures/NYC Yellow Taxi Base Fare vs. Trip Distance (n = 20,000 Sample).png" alt="NYC Yellow Taxi Base Fare vs. Trip Distance (n = 20,000 Sample)" width="750">
   <br>
   <em>NYC Yellow Taxi Base Fare vs. Trip Distance across Rate Codes (n = 20,000 Sample)</em>
 </p>
@@ -107,7 +107,7 @@ Starting from **22,836,530 raw records** across 15 pruned columns, the pipeline 
 ### 5. Tip Percentage Distribution by Fare Rate Code
 
 <p align="center">
-  <img src="images/5.png" alt="Tip Percentage Distribution by Fare Rate Code" width="750">
+  <img src="figures/Tip Percentage Distribution by Fare Rate Code (Outliers Hidden).png" alt="Tip Percentage Distribution by Fare Rate Code" width="750">
   <br>
   <em>Tip Percentage Distribution by Fare Rate Category (Overall Median: 19.6%)</em>
 </p>
@@ -120,7 +120,7 @@ Starting from **22,836,530 raw records** across 15 pruned columns, the pipeline 
 ### 6. Hourly Trip Demand Curve
 
 <p align="center">
-  <img src="images/6.png" alt="NYC Yellow Taxi Trip Volume by Hour of Day" width="750">
+  <img src="figures/NYC Yellow Taxi Trip Volume by Hour of Day.png" alt="NYC Yellow Taxi Trip Volume by Hour of Day" width="750">
   <br>
   <em>NYC Yellow Taxi Trip Volume by Hour of Day (24-Hour Clock)</em>
 </p>
@@ -133,7 +133,7 @@ Starting from **22,836,530 raw records** across 15 pruned columns, the pipeline 
 ### 7. Day-of-Week & Hourly Demand Heatmap
 
 <p align="center">
-  <img src="images/7.png" alt="NYC Yellow Taxi Trip Demand by Day of Week & Hour" width="750">
+  <img src="figures/NYC Yellow Taxi Trip Demand by Day of Week & Hour.png" alt="NYC Yellow Taxi Trip Demand by Day of Week & Hour" width="750">
   <br>
   <em>NYC Yellow Taxi Trip Demand Heatmap by Day of Week & Pickup Hour</em>
 </p>
@@ -146,7 +146,7 @@ Starting from **22,836,530 raw records** across 15 pruned columns, the pipeline 
 ### 8. Monthly Trip Volume Trends (Jan – Jun 2026)
 
 <p align="center">
-  <img src="images/8.png" alt="NYC Yellow Taxi Monthly Trip Volume (Jan – Jun 2026)" width="750">
+  <img src="figures/NYC Yellow Taxi Monthly Trip Volume (Jan – Jun 2026).png" alt="NYC Yellow Taxi Monthly Trip Volume (Jan – Jun 2026)" width="750">
   <br>
   <em>NYC Yellow Taxi Monthly Trip Volume (Jan – Jun 2026)</em>
 </p>
@@ -159,7 +159,7 @@ Starting from **22,836,530 raw records** across 15 pruned columns, the pipeline 
 ### 9. Top 15 NYC Pickup Zones
 
 <p align="center">
-  <img src="images/9.png" alt="Top 15 NYC Yellow Taxi Pickup Zones (Jan – Jun 2026)" width="750">
+  <img src="figures/Top 15 NYC Yellow Taxi Pickup Zones (Jan – Jun 2026).png" alt="Top 15 NYC Yellow Taxi Pickup Zones (Jan – Jun 2026)" width="750">
   <br>
   <em>Top 15 NYC Yellow Taxi Pickup Zones (Jan – Jun 2026)</em>
 </p>
@@ -172,7 +172,7 @@ Starting from **22,836,530 raw records** across 15 pruned columns, the pipeline 
 ### 10. Trip Share by Pickup Borough
 
 <p align="center">
-  <img src="images/10.png" alt="NYC Yellow Taxi Trip Share by Pickup Borough (Jan – Jun 2026)" width="750">
+  <img src="figures/NYC Yellow Taxi Trip Share by Pickup Borough (Jan – Jun 2026).png" alt="NYC Yellow Taxi Trip Share by Pickup Borough (Jan – Jun 2026)" width="750">
   <br>
   <em>NYC Yellow Taxi Trip Share by Pickup Borough (Total: 21,547,276 Trips)</em>
 </p>
