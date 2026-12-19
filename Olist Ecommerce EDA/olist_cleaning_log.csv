@@ -1,0 +1,38 @@
+table,check,rows_affected,pct_of_table,action,rationale
+customers,ZIP prefixes shorter than 5 characters,0,0.0,None needed (already 5 characters),"Leading zeros are lost if ZIPs are ever read as numbers, which breaks joins to geolocation."
+customers,"Distinct city spellings (4,119 -> 4,119)",0,0.0,None needed,Case and accent variants of one city would split its counts.
+sellers,ZIP prefixes shorter than 5 characters,0,0.0,None needed (already 5 characters),"Leading zeros are lost if ZIPs are ever read as numbers, which breaks joins to geolocation."
+sellers,Distinct city spellings (611 -> 606),5,0.162,"Normalised (lowercase, no accents, single spaces)",Case and accent variants of one city would split its counts.
+customers,Duplicated customer_id,0,0.0,None needed,customer_id is the join key from orders and must be unique.
+orders,order_purchase_timestamp: unparsable timestamps,0,0.0,None needed,Timestamps are naive local Brazilian time; they are only compared with each other.
+orders,order_approved_at: unparsable timestamps,0,0.0,None needed,Timestamps are naive local Brazilian time; they are only compared with each other.
+orders,order_delivered_carrier_date: unparsable timestamps,0,0.0,None needed,Timestamps are naive local Brazilian time; they are only compared with each other.
+orders,order_delivered_customer_date: unparsable timestamps,0,0.0,None needed,Timestamps are naive local Brazilian time; they are only compared with each other.
+orders,order_estimated_delivery_date: unparsable timestamps,0,0.0,None needed,Timestamps are naive local Brazilian time; they are only compared with each other.
+orders,Duplicated order_id,0,0.0,None needed,order_id must be unique (grain: one row per order).
+orders,Delivered orders with no delivery date,8,0.008,Flagged; excluded from delivery metrics,Cannot compute delivery time for these orders.
+orders,Delivery date present but status is not delivered,6,0.006,Flagged; excluded from delivery metrics,Status and dates contradict each other.
+orders,Timeline out of order (e.g. delivered before shipped),189,0.19,Flagged; excluded from delivery metrics,Impossible sequence; derived durations would be negative or meaningless.
+items,"Duplicated (order_id, order_item_id)",0,0.0,None needed,Composite primary key of the items table.
+items,Orders whose item numbers have gaps,0,0.0,None needed,order_item_id should count items 1..n within an order.
+items,Price <= 0,0,0.0,None needed,Freight can legitimately exceed price for cheap items; non-positive prices would not be valid sales.
+items,Freight < 0,0,0.0,None needed,Freight can legitimately exceed price for cheap items; non-positive prices would not be valid sales.
+items,Freight higher than item price,4124,3.661,"Kept (plausible for cheap, heavy items)",Freight can legitimately exceed price for cheap items; non-positive prices would not be valid sales.
+payments,payment_value <= 0,9,0.009,Kept; flagged for review,Values that cannot describe a real payment.
+payments,payment_installments < 1,2,0.002,Kept; flagged for review,Values that cannot describe a real payment.
+payments,payment_type is 'not_defined',3,0.003,Kept; excluded from payment-mix charts,Values that cannot describe a real payment.
+payments,"Duplicated (order_id, payment_sequential)",0,0.0,None needed,Composite primary key of the payments table.
+reviews,Exact duplicate rows,0,0.0,None needed,Identical rows double-count the same review.
+reviews,review_id repeated on more than one row,814,0.82,Not used as a key,Reviews are linked through order_id instead; review_id is not unique.
+reviews,review_score outside 1-5,0,0.0,None needed,Rating scale is 1 to 5.
+reviews,Orders with more than one review,547,0.55,Kept latest per order (551 older rows dropped),Guarantees one review per order so joins cannot inflate order counts.
+products,Duplicated product_id,0,0.0,None needed,product_id must be unique.
+products,Products with no category,610,1.851,Labelled 'unknown',Missing category cannot be inferred; keep the products but make the gap explicit.
+products,Categories missing from translation table (2),13,0.039,Kept Portuguese name,Fallback prevents these products from vanishing in category charts.
+products,Zero weight or dimension,4,0.012,Set to NaN,"Zero is a placeholder, not a measurement."
+products,Missing weight or dimensions,2,0.006,Left as NaN,Imputing physical size would invent data; freight analysis simply excludes these items.
+geolocation,Exact duplicate GPS rows,261831,26.179,Dropped,Repeated points add weight without information.
+geolocation,GPS points outside Brazil,27,0.004,Dropped,A Brazilian ZIP code cannot be located on another continent; these points would distort distances.
+customers,ZIP prefix not found in geolocation,279,0.281,Left without coordinates,These rows are excluded from distance features only.
+sellers,ZIP prefix not found in geolocation,7,0.226,Left without coordinates,These rows are excluded from distance features only.
+master,Orders where payments differ from items + freight by more than R$1,249,0.252,Kept; GMV defined as items + freight,"Payments can include interest or vouchers, so sales value is derived from item prices and freight."
