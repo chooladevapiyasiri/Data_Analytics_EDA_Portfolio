@@ -6,7 +6,7 @@
 
 ---
 
-**Live Dashboard:** [View the interactive Tableau dashboard](https://public.tableau.com/views/SriLankaAnalyticsDashboard_17677487310780/Overview?:language=en-US&:sid=&:redirect=auth&:display_count=n&:origin=viz_share_link)
+**Live Dashboard:** [View the interactive Tableau dashboard](https://public.tableau.com/app/profile/chooladevapiyasiri/viz/E-CommerceSalesOperationsPaymentAnalytics/ExecutiveOverviewDashboard)
 
 ## Business Context & Problem Statement
 
