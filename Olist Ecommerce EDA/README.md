@@ -6,6 +6,8 @@
 
 ---
 
+**Live Dashboard:** [View the interactive Tableau dashboard](https://public.tableau.com/views/SriLankaAnalyticsDashboard_17677487310780/Overview?:language=en-US&:sid=&:redirect=auth&:display_count=n&:origin=viz_share_link)
+
 ## Business Context & Problem Statement
 
 Olist connects small businesses across Brazil with major online marketplaces, allowing merchants to sell products through the Olist Store and deliver orders using its logistics partners. From an operations perspective, the central business question is: *where are customers experiencing problems, and what is the business impact?* Answering it requires combining orders, items, payments, reviews, customers, sellers, products, and geolocation data—tables that sit at very different levels of detail (grains), such as one row per order, order item, payment, review, or ZIP-code point. Joining them carelessly inflates order counts and silently distorts revenue, delivery, and satisfaction metrics.
