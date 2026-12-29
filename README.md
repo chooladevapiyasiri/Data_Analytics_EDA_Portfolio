@@ -1,6 +1,6 @@
 # Data Analytics EDA Portfolio
 
-Welcome to my Data Analytics EDA Portfolio! This repository showcases a collection of Exploratory Data Analysis (EDA) projects I've worked on, demonstrating my skills across the full range of techniques a data professional uses day to day—from data cleaning and wrangling through statistical analysis, feature discovery, and compelling data visualization. Every project is self-contained, with its own dataset context, analysis notebooks/scripts, and a short write-up of the insights it uncovers.
+Welcome to my Data Analytics EDA Portfolio! This repository showcases a collection of Exploratory Data Analysis (EDA) projects I've worked on, demonstrating my skills across the full range of techniques a data professional uses day to day, from data cleaning and wrangling through statistical analysis, feature engineering, and compelling data visualization. Every project is self-contained, with its own dataset context, analysis notebooks/scripts, and a short write-up of the insights it uncovers.
 
 
 ## How to Use This Repository
@@ -14,7 +14,7 @@ Welcome to my Data Analytics EDA Portfolio! This repository showcases a collecti
 
 **Chooladeva Piyasiri**
 
-Data Analyst | MSc Big Data Analytics
+Data Analyst | Business Intelligence & Analytics
 
 📧 chooladeva.lp@gmail.com
 
